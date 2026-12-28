@@ -112,6 +112,8 @@ const chrome = spawn(
     "--remote-debugging-port=0",
     "--use-angle=default",
     "--enable-unsafe-swiftshader",
+    // A build machine has no mouse, and Chrome would take it for a touch screen.
+    "--blink-settings=primaryHoverType=2,availableHoverTypes=2",
     `--user-data-dir=${profile}`,
     "about:blank",
   ],
