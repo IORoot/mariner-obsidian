@@ -1,0 +1,12 @@
+# Changelog
+
+## Unreleased
+
+Built with Mariner.js 0.7.1.
+
+### New features
+
+- Draws `mariner` code blocks as interactive diagrams, in reading view and live preview.
+- Fills the screen with a diagram, at the click of a button.
+- Exports diagrams to PDF as still pictures.
+- Has a setting for the height of diagrams.

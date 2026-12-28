@@ -1,0 +1,75 @@
+name: Release
+
+# Started by hand. Gives the plugin its version, checks and builds it, and leaves a draft release
+# with the files that Obsidian downloads. Publishing the draft makes the tag and sends it to every user.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The new version, e.g. 0.1.0"
+        required: true
+        type: string
+      sentence:
+        description: "One short sentence about it, for the changelog"
+        required: true
+        type: string
+
+permissions:
+  attestations: write
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Set the version
+        env:
+          SENTENCE: ${{ inputs.sentence }}
+        run: |
+          # Obsidian accepts only x.y.z.
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then echo "$VERSION is not a version such as 0.1.0."; exit 1; fi
+          npm version "$VERSION" --no-git-tag-version
+          sed -i "s/\"version\": \".*\"/\"version\": \"$VERSION\"/" manifest.json
+          node scripts/mariner-version.mjs write
+          node scripts/changelog.mjs release "$VERSION" "$SENTENCE"
+
+      - run: npm run check
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "release $VERSION" -m "Changelog: none"
+          git push origin HEAD:main
+
+      - name: Create the draft release
+        run: |
+          awk -v v="$VERSION" 'index($0, "## " v " (") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$VERSION" --draft --target "$(git rev-parse HEAD)" --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md" main.js manifest.json styles.css

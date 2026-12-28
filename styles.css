@@ -1,0 +1,86 @@
+.mariner-diagram {
+  position: relative;
+  width: 100%;
+  height: var(--mariner-height, 400px);
+}
+
+.mariner-stage,
+.mariner-box {
+  position: absolute;
+  inset: 0;
+}
+
+.mariner-box {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.mariner-stage button.mariner-shield {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--size-4-2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.mariner-stage button.mariner-shield:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--background-modifier-border-focus);
+}
+
+.mariner-shield span {
+  padding: var(--size-2-1) var(--size-4-2);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  background: var(--background-primary);
+  font-size: var(--font-ui-smaller);
+}
+
+.mariner-stage button.mariner-fullscreen {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  font: 12px monospace;
+  cursor: pointer;
+}
+
+/* The library puts this in the top right corner by inline style, where live preview has its own edit button. */
+.mariner-stage [data-mariner="reset"] {
+  top: auto !important;
+  bottom: 8px;
+}
+
+/* An error is as tall as what it says. */
+.mariner-diagram.mariner-failed {
+  height: auto;
+}
+
+.mariner-failed .mariner-stage,
+.mariner-failed .mariner-box {
+  position: static;
+}
+
+.mariner-diagram.mariner-failed .mariner-fullscreen,
+.mariner-diagram.mariner-failed .mariner-shield {
+  display: none;
+}
+
+/* Has a size to draw in, but is never seen. */
+.mariner-offscreen {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 1000px;
+  height: 750px;
+}
+
+.mariner-picture {
+  max-width: 100%;
+}

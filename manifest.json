@@ -1,0 +1,10 @@
+{
+  "id": "mariner",
+  "name": "Mariner",
+  "version": "0.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Draw interactive isometric diagrams of infrastructure, software and code from text in your notes.",
+  "author": "Andy Pearson",
+  "authorUrl": "https://github.com/IORoot",
+  "isDesktopOnly": false
+}
