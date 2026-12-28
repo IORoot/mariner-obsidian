@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.2 (2026-12-28)
+
+A quieter diagram: the activate message shows only on hover.
 
 Built with Mariner.js 0.7.1.
 
