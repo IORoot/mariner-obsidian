@@ -1,7 +1,7 @@
 {
   "id": "mariner",
   "name": "Mariner",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "minAppVersion": "1.13.0",
   "description": "Draw interactive isometric diagrams of infrastructure, software and code from text in your notes.",
   "author": "Andy Pearson",

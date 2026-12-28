@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.3 (2026-12-28)
+
+Updates Mariner.js to 0.8.0.
 
 Built with Mariner.js 0.8.0.
 
