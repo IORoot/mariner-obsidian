@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.1 (2026-12-28)
+
+The first version, for trying out.
 
 Built with Mariner.js 0.7.1.
 
