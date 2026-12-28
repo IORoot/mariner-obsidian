@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import obsidianmd from "eslint-plugin-obsidianmd";
 
 export default defineConfig(
-  globalIgnores(["main.js", "scripts", "eslint.config.mjs", "package-lock.json"]),
+  globalIgnores(["main.js", "scripts", "site", "eslint.config.mjs", "package-lock.json"]),
   {
     languageOptions: {
       parserOptions: {
