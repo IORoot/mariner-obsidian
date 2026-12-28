@@ -4,6 +4,8 @@
 
 Write a diagram as text in your note, and see it as an interactive isometric drawing. It is made for infrastructure, software stacks and code: servers, databases, cloud services, networks and what connects them.
 
+The [documentation](https://ioroot.github.io/mariner-obsidian/) covers installing it, a first diagram, and what to do when something is not right.
+
 ![A diagram of the internet, a web server and a database in an Obsidian note](docs/images/note.png)
 
 ## Use
@@ -59,6 +61,8 @@ npm run check   # versions, lint, types, build, and a run in headless Chrome
 ```
 
 To try it, link `main.js`, `manifest.json` and `styles.css` into `.obsidian/plugins/mariner/` of a test vault.
+
+The documentation site is in [`site/`](site), and is published from `main`.
 
 To release, run the **Release** workflow with a version and one short sentence. It leaves a draft on GitHub; publishing the draft sends it to every user.
 
