@@ -195,6 +195,12 @@ try {
   );
   check("an inactive diagram's fullscreen button can be clicked", await evaluate("document.elementFromPoint(40, 25)?.className === 'mariner-fullscreen'"));
   check("an inactive diagram is covered", (await at(60, 250)) === "BUTTON");
+  const hint = () => evaluate("getComputedStyle(document.querySelector('#first .mariner-shield span')).visibility");
+  const hover = (x, y) => send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+  await hover(60, 700);
+  check("its hint is hidden while the pointer is elsewhere", (await hint()) === "hidden");
+  await hover(60, 250);
+  check("and shows on hover", (await hint()) === "visible");
   await click(60, 250);
   check("a click activates it", (await at(60, 250)) === "CANVAS");
   await click(60, 700);

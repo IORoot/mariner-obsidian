@@ -5,7 +5,7 @@ A community plugin that draws ` ```mariner ` code blocks in a note as live diagr
 ## Behaviour
 
 - **Read-only and live.** A reader can pan, orbit, zoom, select and collapse. The only way to change a diagram is to change its text.
-- **Click to activate**, as in `mariner-viewer`. Until then a shield lies over the diagram, so the wheel and swipes scroll the note. A click outside, or Escape, deactivates it.
+- **Click to activate**, as in `mariner-viewer`. Until then a shield lies over the diagram, so the wheel and swipes scroll the note. Its hint, "Click or tap to activate", shows only while the pointer is over the diagram or the keyboard is on it; a touch screen, which has no hover, always shows it. A click outside, or Escape, deactivates it.
 - **Fullscreen button**, already active in fullscreen. No button where the device can't fullscreen an element (iPhone).
 - **One setting**: the height of diagrams, 400px by default. A change applies to open notes at once. The look stays in the diagram's own header (`%%{ renderer: tech }%%`).
 - **Opens fitted**: zoomed out if need be to show everything, unless the header saves a camera. "Reset view" goes back to that.

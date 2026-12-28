@@ -51,6 +51,13 @@
   cursor: pointer;
 }
 
+/* Only where there is a pointer to hover with: a touch screen always shows the hint. */
+@media (hover: hover) {
+  .mariner-shield:not(:hover, :focus-visible) span {
+    visibility: hidden;
+  }
+}
+
 /* The library puts this in the top right corner by inline style, where live preview has its own edit button. */
 .mariner-stage [data-mariner="reset"] {
   top: auto !important;

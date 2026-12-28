@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Built with Mariner.js 0.7.1.
+
+### Changes
+
+- Shows "Click or tap to activate" only while the pointer is over a diagram. Touch screens always show it.
+
 ## 0.0.1 (2026-12-28)
 
 The first version, for trying out.
