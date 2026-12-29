@@ -1,6 +1,6 @@
 # Mariner for Obsidian
 
-![Plugin 0.0.3](https://img.shields.io/badge/Plugin-0.0.3-555) ![Mariner.js 0.8.0](https://img.shields.io/badge/Mariner.js-0.8.0-e03a2f) <!-- versions -->
+![Plugin 0.0.3](https://img.shields.io/badge/Plugin-0.0.3-555) ![Mariner.js 0.8.1](https://img.shields.io/badge/Mariner.js-0.8.1-e03a2f) <!-- versions -->
 
 Write a diagram as text in your note, and see it as an interactive isometric drawing. It is made for infrastructure, software stacks and code: servers, databases, cloud services, networks and what connects them.
 
